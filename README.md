@@ -32,7 +32,9 @@ qoder-migration-kit/
     ├── IR-Schema.md             # IR 契约 v1.0（字段/枚举/约束/示例）
     ├── 01-renderer.md           # 渲染器说明 + 渲染规则
     ├── 02-boundary-extraction.md# 边界库自动构建方法
-    └── 03-callgraph-slicing.md  # 调用链切片策略
+    ├── 03-callgraph-slicing.md  # 调用链切片策略
+    ├── 05-review-and-feedback.md# 评审标准 + 反馈回流
+    └── 06-transaction-decision-tree.md # 分布式事务决策树
 ```
 
 ## 三、部署（3 步）
