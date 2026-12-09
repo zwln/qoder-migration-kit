@@ -23,18 +23,22 @@ qoder-migration-kit/
 │       ├── analyze.md           # /migrate:analyze  切片+服务归属+复用
 │       ├── puml.md              # /migrate:puml     生成 IR + 渲染 PUML
 │       └── review.md            # /migrate:review   评审校验
-├── tools/                       # 四个零依赖 Python 脚本
+├── tools/                       # 六个零依赖 Python 脚本
 │   ├── callgraph.py             # ③ 调用链切片（先切片再读代码）
 │   ├── boundary_extractor.py    # ② 服务边界库反向提取
 │   ├── render_puml.py           # ① IR → PUML 确定性渲染
-│   └── validate_ir.py           # IR 校验器（强制 COLA/归属/事务规范）
+│   ├── validate_ir.py           # IR 校验器（强制 COLA/归属/事务规范）
+│   ├── reuse_extractor.py       # ④ 复用方法提取与匹配
+│   └── equivalence_check.py     # ⑦ 等价性快照对比
 └── docs/
     ├── IR-Schema.md             # IR 契约 v1.0（字段/枚举/约束/示例）
     ├── 01-renderer.md           # 渲染器说明 + 渲染规则
     ├── 02-boundary-extraction.md# 边界库自动构建方法
     ├── 03-callgraph-slicing.md  # 调用链切片策略
+    ├── 04-reuse-method-library.md # 复用方法库构建
     ├── 05-review-and-feedback.md# 评审标准 + 反馈回流
-    └── 06-transaction-decision-tree.md # 分布式事务决策树
+    ├── 06-transaction-decision-tree.md # 分布式事务决策树
+    └── 07-equivalence-verification.md # 语义等价验证
 ```
 
 ## 三、部署（3 步）
