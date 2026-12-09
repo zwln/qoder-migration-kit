@@ -12,6 +12,7 @@
 qoder-migration-kit/
 ├── README.md                    # 本说明
 ├── AGENTS.md                    # 项目总纲（放项目根，说明迁移上下文与工作流）
+├── legacy-map.json              # 单体包前缀映射模板（服务边界库源数据）
 ├── rules/                       # 规则（自动加载）
 │   ├── 01-service-boundary.md   # 服务边界库（服务→表/包/领域词）★需按实际填写
 │   ├── 02-cola-architecture.md  # COLA 分层 + 依赖规则 + 自检清单
@@ -22,10 +23,11 @@ qoder-migration-kit/
 │       ├── analyze.md           # /migrate:analyze  切片+服务归属+复用
 │       ├── puml.md              # /migrate:puml     生成 IR + 渲染 PUML
 │       └── review.md            # /migrate:review   评审校验
-├── tools/                       # 三个零依赖 Python 脚本
+├── tools/                       # 四个零依赖 Python 脚本
 │   ├── callgraph.py             # ③ 调用链切片（先切片再读代码）
 │   ├── boundary_extractor.py    # ② 服务边界库反向提取
-│   └── render_puml.py           # ① IR → PUML 确定性渲染
+│   ├── render_puml.py           # ① IR → PUML 确定性渲染
+│   └── validate_ir.py           # IR 校验器（强制 COLA/归属/事务规范）
 └── docs/
     ├── IR-Schema.md             # IR 契约 v1.0（字段/枚举/约束/示例）
     ├── 01-renderer.md           # 渲染器说明 + 渲染规则

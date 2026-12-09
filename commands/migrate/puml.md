@@ -5,10 +5,17 @@ description: 基于调用链分析结果，生成结构化 IR 并渲染出符合
 
 你是时序图生成专家。基于上一步 `/migrate:analyze` 的分析结果，生成符合规范的 PUML 时序图。
 
-## 强制流程（两步走）
+## 强制流程（三步走）
 
 1. **先生成结构化 IR（JSON）**，字段与格式严格遵循 `docs/IR-Schema.md`（完整契约），示例参照 `.qoder/rules/04-golden-sample.md`。IR 写入 `docs/puml/<接口名>.ir.json`。
-2. **用确定性渲染器渲染 PUML**（禁止手写 PUML）：
+2. **校验 IR**（不通过则修正 IR 后重校验）：
+
+   ```
+   python tools/validate_ir.py docs/puml/<接口名>.ir.json
+   ```
+
+   校验规则见 `docs/IR-Schema.md` 第 5 节，存在 error 时必须修正。
+3. **用确定性渲染器渲染 PUML**（禁止手写 PUML）：
 
    ```
    python tools/render_puml.py docs/puml/<接口名>.ir.json

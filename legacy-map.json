@@ -1,0 +1,7 @@
+{
+  "order-service": ["com.legacy.order", "com.legacy.ordercenter"],
+  "inventory-service": ["com.legacy.inventory", "com.legacy.stock"],
+  "product-service": ["com.legacy.product"],
+  "payment-service": ["com.legacy.payment"],
+  "user-service": ["com.legacy.user", "com.legacy.member"]
+}

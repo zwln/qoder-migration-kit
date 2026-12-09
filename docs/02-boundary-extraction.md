@@ -49,6 +49,8 @@ python tools/boundary_extractor.py \
 
 ## 4. legacy-map.json（单体包映射）
 
+> 模板文件已提供：项目根目录 `legacy-map.json`（复制后按真实映射替换）。
+
 这是边界库里最关键的「单体侧包前缀」列，**只能来自已迁移事实**，脚本无法从新服务代码推断。
 
 ```json
